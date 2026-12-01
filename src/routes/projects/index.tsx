@@ -27,10 +27,14 @@ function Projects() {
       <Section>
         {projects.length > 0 ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p) => <ProjectCard key={p.slug} project={p} />)}
+            {projects.map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
           </div>
         ) : (
-          <ComingSoon title="Project information coming soon">Details of our projects will be published here.</ComingSoon>
+          <ComingSoon title="Project information coming soon">
+            Details of our projects will be published here.
+          </ComingSoon>
         )}
       </Section>
     </>

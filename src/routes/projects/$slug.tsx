@@ -8,11 +8,19 @@ export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ context, params }) => {
     const project = await context.queryClient.ensureQueryData(projectQuery(params.slug));
     if (!project) throw notFound();
-    return { title: project.title, description: project.shortDescription, cover: project.coverImageUrl };
+    return {
+      title: project.title,
+      description: project.shortDescription,
+      cover: project.coverImageUrl,
+    };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Project — One Step for Change" }, { name: "robots", content: "noindex" }] };
-    const desc = loaderData.description ?? `${loaderData.title} — a project by One Step for Change.`;
+    if (!loaderData)
+      return {
+        meta: [{ title: "Project — One Step for Change" }, { name: "robots", content: "noindex" }],
+      };
+    const desc =
+      loaderData.description ?? `${loaderData.title} — a project by One Step for Change.`;
     const meta = [
       { title: `${loaderData.title} — One Step for Change` },
       { name: "description", content: desc },
@@ -22,15 +30,23 @@ export const Route = createFileRoute("/projects/$slug")({
       { name: "twitter:card", content: "summary_large_image" },
     ];
     if (loaderData.cover?.startsWith("https://")) {
-      meta.push({ property: "og:image", content: loaderData.cover }, { name: "twitter:image", content: loaderData.cover });
+      meta.push(
+        { property: "og:image", content: loaderData.cover },
+        { name: "twitter:image", content: loaderData.cover },
+      );
     }
     return { meta };
   },
   notFoundComponent: () => (
     <Section>
       <h1 className="text-3xl font-semibold text-primary">Project not found</h1>
-      <p className="mt-3 text-muted-foreground">This project doesn't exist or hasn't been published yet.</p>
-      <Link to="/projects" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+      <p className="mt-3 text-muted-foreground">
+        This project doesn't exist or hasn't been published yet.
+      </p>
+      <Link
+        to="/projects"
+        className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+      >
         <ArrowLeft className="size-4" /> Back to projects
       </Link>
     </Section>
@@ -77,21 +93,46 @@ function ProjectDetail() {
     <>
       <div className="border-b border-border bg-secondary">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-          <Link to="/projects" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary/80 hover:text-primary">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary/80 hover:text-primary"
+          >
             <ArrowLeft className="size-4" /> All projects
           </Link>
-          {p.category && <div className="mt-6"><Eyebrow>{p.category}</Eyebrow></div>}
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold text-primary sm:text-5xl">{p.title}</h1>
-          {p.shortDescription && <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{p.shortDescription}</p>}
+          {p.category && (
+            <div className="mt-6">
+              <Eyebrow>{p.category}</Eyebrow>
+            </div>
+          )}
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold text-primary sm:text-5xl">
+            {p.title}
+          </h1>
+          {p.shortDescription && (
+            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{p.shortDescription}</p>
+          )}
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            {p.location && <span className="flex items-center gap-1.5"><MapPin className="size-4" /> {p.location}</span>}
-            {start && <span className="flex items-center gap-1.5"><CalendarDays className="size-4" /> {start}{end ? ` – ${end}` : ""}</span>}
+            {p.location && (
+              <span className="flex items-center gap-1.5">
+                <MapPin className="size-4" /> {p.location}
+              </span>
+            )}
+            {start && (
+              <span className="flex items-center gap-1.5">
+                <CalendarDays className="size-4" /> {start}
+                {end ? ` – ${end}` : ""}
+              </span>
+            )}
           </div>
         </div>
       </div>
       {p.coverImageUrl && (
         <div className="mx-auto max-w-7xl px-5 pt-12 sm:px-8">
-          <img src={p.coverImageUrl} alt="" fetchPriority="high" className="aspect-[21/9] w-full rounded-lg object-cover" />
+          <img
+            src={p.coverImageUrl}
+            alt=""
+            fetchPriority="high"
+            className="aspect-[21/9] w-full rounded-lg object-cover"
+          />
         </div>
       )}
       <Section>
@@ -100,7 +141,9 @@ function ProjectDetail() {
             {p.fullDescription && (
               <div>
                 <h2 className="text-2xl font-semibold text-primary">About this project</h2>
-                <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground/85">{p.fullDescription}</p>
+                <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground/85">
+                  {p.fullDescription}
+                </p>
               </div>
             )}
             <ListBlock title="Objectives" items={p.objectives} />
@@ -126,8 +169,17 @@ function ProjectDetail() {
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {p.gallery.map((g) => (
                 <figure key={g.url}>
-                  <img src={g.url} alt={g.caption ?? ""} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />
-                  {g.caption && <figcaption className="mt-2 text-sm text-muted-foreground">{g.caption}</figcaption>}
+                  <img
+                    src={g.url}
+                    alt={g.caption ?? ""}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full rounded-lg object-cover"
+                  />
+                  {g.caption && (
+                    <figcaption className="mt-2 text-sm text-muted-foreground">
+                      {g.caption}
+                    </figcaption>
+                  )}
                 </figure>
               ))}
             </div>

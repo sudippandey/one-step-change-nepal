@@ -1,7 +1,8 @@
 import { queryOptions } from "@tanstack/react-query";
 import { organisation } from "@/content/organisation";
 import { projects } from "@/content/projects";
-import type { ContentBlock, Project } from "@/content/types";
+import { news } from "@/content/news";
+import type { ContentBlock, NewsArticle, Project } from "@/content/types";
 
 // Single data-access layer. Replace these bodies with Lovable Cloud queries later; pages stay unchanged.
 export const organisationQuery = () =>
@@ -11,6 +12,13 @@ export const publishedProjectsQuery = () =>
   queryOptions({
     queryKey: ["projects", "published"],
     queryFn: async () => projects.filter((p) => p.publishStatus === "published"),
+  });
+
+export const publishedNewsQuery = () =>
+  queryOptions({
+    queryKey: ["news", "published"],
+    queryFn: async (): Promise<NewsArticle[]> =>
+      news.filter((article) => article.publishStatus === "published"),
   });
 
 export const projectQuery = (slug: string) =>

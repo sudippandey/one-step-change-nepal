@@ -18,11 +18,16 @@ export function SiteFooter() {
           </p>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/60">Explore</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/60">
+            Explore
+          </p>
           <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
             {navItems.map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className="text-primary-foreground/80 hover:text-primary-foreground">
+                <Link
+                  to={n.to}
+                  className="text-primary-foreground/80 hover:text-primary-foreground"
+                >
                   {n.label}
                 </Link>
               </li>
@@ -30,17 +35,31 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/60">Connect</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/60">
+            Connect
+          </p>
           {o.social.length > 0 || o.contact.email || o.contact.phone ? (
             <ul className="mt-4 space-y-2 text-sm">
-              {o.contact.email && <li><a href={`mailto:${o.contact.email}`} className="hover:underline">{o.contact.email}</a></li>}
+              {o.contact.email && (
+                <li>
+                  <a href={`mailto:${o.contact.email}`} className="hover:underline">
+                    {o.contact.email}
+                  </a>
+                </li>
+              )}
               {o.contact.phone && <li>{o.contact.phone}</li>}
               {o.social.map((s) => (
-                <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="hover:underline">{s.label}</a></li>
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noreferrer" className="hover:underline">
+                    {s.label}
+                  </a>
+                </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-primary-foreground/60">Contact details and social links coming soon.</p>
+            <p className="mt-4 text-sm text-primary-foreground/60">
+              Contact details and social links coming soon.
+            </p>
           )}
         </div>
       </div>
