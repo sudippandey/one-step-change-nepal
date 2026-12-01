@@ -24,17 +24,34 @@ export interface Organisation {
   location: string;
   heroHeadline: string;
   heroDescription: string;
+  motto: string;
+  philosophy: string;
   background: ContentBlock;
   whoWeAre: ContentBlock;
   mission: ContentBlock;
   vision: ContentBlock;
   objectives: { published: boolean; items: string[] };
   coreValues: { published: boolean; items: { title: string; description?: string }[] };
-  focusAreas: { published: boolean; items: { title: string; description?: string }[] };
+  focusAreas: {
+    published: boolean;
+    provisional?: boolean;
+    items: { title: string; description?: string }[];
+  };
   impactStats: { published: boolean; items: { value: string; label: string }[] };
   leadership: { published: boolean; members: TeamMember[] };
   contact: { email?: string; phone?: string };
   social: { label: string; url: string }[];
+}
+
+export interface NewsArticle {
+  slug: string;
+  title: string;
+  publishStatus: PublishStatus;
+  summary?: string;
+  body?: string;
+  category?: string;
+  coverImageUrl?: string;
+  publishedAt?: string;
 }
 
 export interface Project {
