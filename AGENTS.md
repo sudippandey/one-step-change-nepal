@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All site content is read through query options in src/lib/content.ts; data currently lives in src/content/*.ts. Why: swapping to Lovable Cloud tables (admin dashboard later) changes only that file.
+- Content types in src/content/types.ts mirror future DB tables (publishStatus draft/published/archived). Why: keeps the admin/DB migration mechanical.
+- Sections with no verified content are hidden (published flag + non-empty) or show a "coming soon" note; never invent org facts, projects or stats. Why: NGO must stay honest.
+- Brand colors are tokens in src/styles.css (navy primary, off-white background, light-blue secondary). Why: restrained blue-led identity.
