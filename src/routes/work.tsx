@@ -100,7 +100,7 @@ function Work() {
         </p>
       </Section>
       <Section>
-        <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-primary p-8 text-primary-foreground sm:p-10 md:flex-row md:items-center">
+        <div className="dot-grid flex flex-col items-start justify-between gap-6 rounded-2xl bg-primary p-8 text-primary-foreground sm:p-10 md:flex-row md:items-center">
           <div>
             <h2 className="text-2xl font-semibold sm:text-3xl">
               See what we&apos;re building toward
@@ -111,7 +111,7 @@ function Work() {
           </div>
           <Link
             to="/projects"
-            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-surface px-5 py-3 text-sm font-semibold text-primary hover:bg-secondary"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-surface px-6 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary"
           >
             Explore projects <ArrowRight className="size-4" />
           </Link>

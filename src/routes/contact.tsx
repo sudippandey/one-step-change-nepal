@@ -47,7 +47,7 @@ function Page() {
             title="Our location"
             intro="One Step for Change is based in Sirutar, Bhaktapur, Nepal."
           />
-          <div className="rounded-lg border border-border bg-surface p-7 shadow-card sm:p-9">
+          <div className="rounded-2xl border border-border bg-surface p-7 sm:p-9">
             <div className="flex items-start gap-4">
               <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
                 <MapPin aria-hidden="true" className="size-5" />

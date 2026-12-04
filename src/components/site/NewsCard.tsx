@@ -5,7 +5,7 @@ export function NewsCard({ article }: { article: NewsArticle }) {
   const date = formatDate(article.publishedAt);
 
   return (
-    <article className="overflow-hidden rounded-lg border border-border bg-surface shadow-card">
+    <article className="overflow-hidden rounded-2xl border border-border bg-surface">
       {article.coverImageUrl && (
         <img
           src={article.coverImageUrl}

@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import type { Project } from "@/content/types";
 import { statusLabel } from "@/lib/content";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lg">
-      <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
+    <article className="group flex flex-col">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-secondary">
         {project.coverImageUrl ? (
           <img
             src={project.coverImageUrl}
@@ -16,26 +16,30 @@ export function ProjectCard({ project }: { project: Project }) {
           />
         ) : (
           <div className="flex size-full items-center justify-center p-10">
-            <p className="max-w-[12rem] text-center font-display text-lg font-semibold leading-snug text-primary/60">
+            <p className="max-w-[12rem] text-center font-display text-lg font-medium leading-snug text-primary/60">
               One Step for Change
             </p>
           </div>
         )}
-        {project.status && (
-          <span className="absolute left-3 top-3 rounded-full bg-surface/95 px-3 py-1 text-xs font-medium text-primary">
-            {statusLabel[project.status]}
-          </span>
-        )}
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        {project.category && (
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary/70">
-            {project.category}
-          </p>
-        )}
-        <h3 className="mt-2 text-xl font-semibold text-primary">{project.title}</h3>
+      <div className="flex flex-1 flex-col pt-5">
+        <div className="flex flex-wrap items-center gap-2">
+          {project.category && (
+            <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-primary">
+              {project.category}
+            </span>
+          )}
+          {project.status && (
+            <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+              {statusLabel[project.status]}
+            </span>
+          )}
+        </div>
+        <h3 className="mt-4 text-2xl font-medium tracking-[-0.025em] text-foreground">
+          {project.title}
+        </h3>
         {project.shortDescription && (
-          <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-3 line-clamp-3 leading-relaxed text-muted-foreground">
             {project.shortDescription}
           </p>
         )}
@@ -47,9 +51,9 @@ export function ProjectCard({ project }: { project: Project }) {
         <Link
           to="/projects/$slug"
           params={{ slug: project.slug }}
-          className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary hover:gap-2.5 transition-all"
+          className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary hover:underline"
         >
-          View details <ArrowRight className="size-4" />
+          View details <ArrowUpRight className="size-4" />
         </Link>
       </div>
     </article>

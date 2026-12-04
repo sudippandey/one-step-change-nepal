@@ -1,45 +1,71 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import logo from "@/assets/logo-one-step.png.asset.json";
 import { organisation } from "@/content/organisation";
 import { navItems } from "./nav";
 
 export function SiteFooter() {
   const o = organisation;
+  const organisationLinks = navItems.filter((item) =>
+    ["/about", "/get-involved", "/contact"].includes(item.to),
+  );
+  const workLinks = navItems.filter((item) => ["/work", "/projects", "/news"].includes(item.to));
+
   return (
     <footer className="bg-navy-deep text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-3">
+      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-14 sm:px-8 sm:py-20 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1fr] lg:px-12">
         <div>
-          <p className="font-display text-xl font-semibold">{o.name}</p>
-          <p className="mt-3 text-sm text-primary-foreground/70">
-            Non-governmental organisation · Established {o.established}
+          <Link
+            to="/"
+            className="inline-block rounded-xl bg-surface p-4"
+            aria-label="One Step for Change — home"
+          >
+            <img src={logo.url} alt="One Step for Change" className="h-20 w-auto object-contain" />
+          </Link>
+          <p className="mt-6 max-w-xs text-sm leading-relaxed text-primary-foreground/65">
+            {o.motto}
           </p>
-          <p className="mt-4 flex items-start gap-2 text-sm text-primary-foreground/80">
-            <MapPin className="mt-0.5 size-4 shrink-0" /> {o.location}
+          <p className="mt-4 text-xs uppercase tracking-[0.16em] text-primary-foreground/45">
+            Established {o.established}
           </p>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/60">
-            Explore
-          </p>
-          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-            {navItems.map((n) => (
-              <li key={n.to}>
+          <p className="font-display text-lg font-medium">Organisation</p>
+          <ul className="mt-5 space-y-3 text-sm">
+            {organisationLinks.map((item) => (
+              <li key={item.to}>
                 <Link
-                  to={n.to}
-                  className="text-primary-foreground/80 hover:text-primary-foreground"
+                  to={item.to}
+                  className="text-primary-foreground/65 transition-colors hover:text-primary-foreground"
                 >
-                  {n.label}
+                  {item.label}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/60">
-            Connect
+          <p className="font-display text-lg font-medium">Explore</p>
+          <ul className="mt-5 space-y-3 text-sm">
+            {workLinks.map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  className="text-primary-foreground/65 transition-colors hover:text-primary-foreground"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="font-display text-lg font-medium">Contact</p>
+          <p className="mt-5 flex items-start gap-2.5 text-sm leading-relaxed text-primary-foreground/65">
+            <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> {o.location}
           </p>
           {o.social.length > 0 || o.contact.email || o.contact.phone ? (
-            <ul className="mt-4 space-y-2 text-sm">
+            <ul className="mt-4 space-y-3 text-sm">
               {o.contact.email && (
                 <li>
                   <a href={`mailto:${o.contact.email}`} className="hover:underline">
@@ -48,25 +74,33 @@ export function SiteFooter() {
                 </li>
               )}
               {o.contact.phone && <li>{o.contact.phone}</li>}
-              {o.social.map((s) => (
-                <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noreferrer" className="hover:underline">
-                    {s.label}
+              {o.social.map((social) => (
+                <li key={social.url}>
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:underline"
+                  >
+                    {social.label} <ArrowUpRight className="size-3.5" />
                   </a>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-primary-foreground/60">
-              Contact details and social links coming soon.
+            <p className="mt-4 text-sm leading-relaxed text-primary-foreground/45">
+              More contact details will be added when confirmed.
             </p>
           )}
         </div>
       </div>
       <div className="border-t border-primary-foreground/10">
-        <p className="mx-auto max-w-7xl px-5 py-5 text-xs text-primary-foreground/60 sm:px-8">
-          © {new Date().getFullYear()} {o.name}. All rights reserved.
-        </p>
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-5 py-6 text-xs text-primary-foreground/45 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+          <p>
+            © {new Date().getFullYear()} {o.name}. All rights reserved.
+          </p>
+          <p>Sirutar, Bhaktapur, Nepal</p>
+        </div>
       </div>
     </footer>
   );

@@ -66,10 +66,7 @@ function Page() {
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {ways.map(({ title, description, Icon }) => (
-            <article
-              key={title}
-              className="rounded-lg border border-border bg-surface p-6 shadow-card sm:p-8"
-            >
+            <article key={title} className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
               <div className="flex size-11 items-center justify-center rounded-full bg-secondary text-primary">
                 <Icon aria-hidden="true" className="size-5" />
               </div>
@@ -93,7 +90,7 @@ function Page() {
           </p>
           <Link
             to="/contact"
-            className="mt-7 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-navy-deep"
           >
             View contact information <ArrowRight className="size-4" />
           </Link>
