@@ -4,6 +4,8 @@ import { ArrowLeft, CalendarDays, MapPin } from "lucide-react";
 import { projectQuery, statusLabel, formatDate } from "@/lib/content";
 import { Section, Eyebrow } from "@/components/site/Section";
 
+const siteOrigin = "https://one-step-for-change.vercel.app";
+
 export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ context, params }) => {
     const project = await context.queryClient.ensureQueryData(projectQuery(params.slug));
@@ -29,10 +31,11 @@ export const Route = createFileRoute("/projects/$slug")({
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ];
-    if (loaderData.cover?.startsWith("https://")) {
+    if (loaderData.cover) {
+      const imageUrl = new URL(loaderData.cover, siteOrigin).toString();
       meta.push(
-        { property: "og:image", content: loaderData.cover },
-        { name: "twitter:image", content: loaderData.cover },
+        { property: "og:image", content: imageUrl },
+        { name: "twitter:image", content: imageUrl },
       );
     }
     return { meta };
@@ -135,7 +138,7 @@ function ProjectDetail() {
         <div className="mx-auto max-w-7xl px-5 pt-12 sm:px-8">
           <img
             src={p.coverImageUrl}
-            alt=""
+            alt={p.title}
             fetchPriority="high"
             decoding="async"
             className="h-auto w-full rounded-lg"
@@ -178,7 +181,7 @@ function ProjectDetail() {
                 <figure key={g.url}>
                   <img
                     src={g.url}
-                    alt={g.caption ?? ""}
+                    alt={g.caption ?? p.title}
                     loading="lazy"
                     decoding="async"
                     className="aspect-[4/3] w-full rounded-lg object-cover"
