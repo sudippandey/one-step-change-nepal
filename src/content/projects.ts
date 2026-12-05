@@ -1,13 +1,15 @@
 import type { Project } from "./types";
-import groupPhoto from "@/assets/sweater-stationery-group.jpeg.asset.json";
-import courtyardPhoto from "@/assets/sweater-stationery-courtyard.jpeg.asset.json";
-import studentsPhoto from "@/assets/sweater-stationery-students.jpeg.asset.json";
-import beautyGroup from "@/assets/beauty-parlour-group.jpeg.asset.json";
-import beauty2 from "@/assets/beauty-parlour-training-2.jpeg.asset.json";
-import beauty3 from "@/assets/beauty-parlour-training-3.jpeg.asset.json";
-import cleaner1 from "@/assets/cleaner-making-practice.jpeg.asset.json";
-import cleaner2 from "@/assets/cleaner-making-training-2.jpeg.asset.json";
-import cleaner3 from "@/assets/cleaner-making-training-3.jpeg.asset.json";
+
+// Photos live in public/images; paths are absolute so they resolve on any host, including Vercel.
+const groupPhoto = { url: "/images/kids.jpeg" };
+const courtyardPhoto = { url: "/images/kids.jpeg" };
+const studentsPhoto = { url: "/images/kids.jpeg" };
+const beautyGroup = { url: "/images/beauty-parlour-1.jpeg" };
+const beauty2 = { url: "/images/beauty-parlour-2.jpeg" };
+const beauty3 = { url: "/images/beauty-parlour-3.jpeg" };
+const cleaner1 = { url: "/images/cleaner-making-1.jpeg" };
+const cleaner2 = { url: "/images/cleaner-making-2.jpeg" };
+const cleaner3 = { url: "/images/cleaner-making-3.jpeg" };
 
 const womenProgram =
   "Part of our Women Empowerment Through Skill Development in Rural Communities programme: skill-development and vocational training that helps women build practical skills, pursue self-employment and become financially independent.";
