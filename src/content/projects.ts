@@ -34,7 +34,8 @@ export const projects: Project[] = [
     gallery: [
       {
         url: groupPhoto.url,
-        caption: "Students and adults gathered for the Sweater and Stationery Distribution Program.",
+        caption:
+          "Students and adults gathered for the Sweater and Stationery Distribution Program.",
       },
       {
         url: courtyardPhoto.url,
@@ -60,7 +61,10 @@ export const projects: Project[] = [
     status: "completed",
     fullDescription: `${support} This training program equipped 30 women with practical beauty parlour and personal care skills. The initiative aimed to encourage self-employment, develop professional skills, and create opportunities for women to generate their own income.\n\n${womenProgram}`,
     gallery: [
-      { url: beautyGroup.url, caption: "Participants with their certificates at the closing programme." },
+      {
+        url: beautyGroup.url,
+        caption: "Participants with their certificates at the closing programme.",
+      },
       { url: beauty2.url },
       { url: beauty3.url },
     ],

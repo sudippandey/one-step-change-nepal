@@ -24,7 +24,9 @@ describe("verified distribution program facts", () => {
   it("makes the completed project available through the public queries", async () => {
     const client = new QueryClient();
     expect(await client.fetchQuery(publishedProjectsQuery())).toContain(project);
-    expect(await client.fetchQuery(projectQuery("sweater-and-stationery-distribution"))).toBe(project);
+    expect(await client.fetchQuery(projectQuery("sweater-and-stationery-distribution"))).toBe(
+      project,
+    );
     expect(project?.status).toBe("completed");
   });
 });
