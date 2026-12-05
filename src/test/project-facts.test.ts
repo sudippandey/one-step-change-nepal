@@ -28,3 +28,13 @@ describe("verified distribution program facts", () => {
     expect(project?.status).toBe("completed");
   });
 });
+describe("verified women skill-development training facts", () => {
+  const beauty = projects.find((p) => p.slug === "beauty-parlour-training");
+  const cleaner = projects.find((p) => p.slug === "harpic-and-phenyl-making-training");
+  it("records exactly 30 women in beauty parlour training", () => {
+    expect(beauty?.beneficiaries).toEqual({ approximate: false, count: 30, group: "women" });
+  });
+  it("does not invent a participant count for cleaner-making training", () => {
+    expect(cleaner?.beneficiaries).toBeUndefined();
+  });
+});
