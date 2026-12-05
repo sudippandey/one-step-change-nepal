@@ -1,5 +1,8 @@
 # Current tasks
 
+- [x] Add the verified Sweater and Stationery Distribution project and all three supplied photos.
+- [x] Verify the project facts, home-page link, project listing and photo gallery on desktop and mobile.
+
 - [x] Apply the new colourful logo to the header, footer and favicon.
 - [x] Redesign the home page to follow the supplied samples: large editorial hero, split introduction, navy mission/vision panel, principles, numbered focus areas and a strong closing call to action.
 - [x] Carry the same typography, spacing and rounded-button style through the shared page headers and other pages.

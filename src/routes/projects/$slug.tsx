@@ -85,6 +85,12 @@ function ProjectDetail() {
     p.status && { label: "Status", value: statusLabel[p.status] },
     p.category && { label: "Category", value: p.category },
     p.location && { label: "Location", value: p.location },
+    p.school && { label: "School", value: p.school },
+    p.beneficiaries && {
+      label: "Beneficiaries",
+      value: `${p.beneficiaries.approximate ? "Approximately " : ""}${p.beneficiaries.count} ${p.beneficiaries.group}`,
+    },
+    p.frequency && { label: "Frequency", value: p.frequency },
     start && { label: "Start date", value: start },
     end && { label: "End date", value: end },
   ].filter((f): f is { label: string; value: string } => Boolean(f));
@@ -131,7 +137,7 @@ function ProjectDetail() {
             src={p.coverImageUrl}
             alt=""
             fetchPriority="high"
-            className="aspect-[21/9] w-full rounded-lg object-cover"
+            className="h-auto w-full rounded-lg"
           />
         </div>
       )}

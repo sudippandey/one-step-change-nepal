@@ -63,6 +63,9 @@ export interface Project {
   category?: string;
   location?: string;
   status?: ProjectStatus;
+  school?: string;
+  beneficiaries?: { approximate: boolean; count: number; group: string };
+  frequency?: string;
   fullDescription?: string;
   objectives?: string[];
   activities?: string[];
