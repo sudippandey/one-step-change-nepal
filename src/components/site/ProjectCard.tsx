@@ -12,6 +12,7 @@ export function ProjectCard({ project }: { project: Project }) {
             src={project.coverImageUrl}
             alt=""
             loading="lazy"
+            decoding="async"
             className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (

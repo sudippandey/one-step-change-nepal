@@ -137,6 +137,7 @@ function ProjectDetail() {
             src={p.coverImageUrl}
             alt=""
             fetchPriority="high"
+            decoding="async"
             className="h-auto w-full rounded-lg"
           />
         </div>
@@ -179,6 +180,7 @@ function ProjectDetail() {
                     src={g.url}
                     alt={g.caption ?? ""}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[4/3] w-full rounded-lg object-cover"
                   />
                   {g.caption && (

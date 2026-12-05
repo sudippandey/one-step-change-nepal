@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useState } from "react";
-import logo from "@/assets/logo-one-step.png.asset.json";
 import { navItems } from "./nav";
 
 export function SiteHeader() {
@@ -13,8 +12,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:h-24 lg:px-12">
         <Link to="/" className="shrink-0" aria-label="One Step for Change — home">
           <img
-            src={logo.url}
+            src="/images/logo_one_step.png"
             alt="One Step for Change, established 2019"
+            width={512}
+            height={512}
             className="h-14 w-auto max-w-[9.5rem] object-contain lg:h-16 lg:max-w-[10.5rem]"
           />
         </Link>

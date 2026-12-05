@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import logo from "@/assets/logo-one-step.png.asset.json";
 import { organisation } from "@/content/organisation";
 import { navItems } from "./nav";
 
@@ -20,7 +19,13 @@ export function SiteFooter() {
             className="inline-block rounded-xl bg-surface p-4"
             aria-label="One Step for Change — home"
           >
-            <img src={logo.url} alt="One Step for Change" className="h-20 w-auto object-contain" />
+            <img
+              src="/images/logo_one_step.png"
+              alt="One Step for Change"
+              width={512}
+              height={512}
+              className="h-20 w-auto object-contain"
+            />
           </Link>
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-primary-foreground/65">
             {o.motto}
