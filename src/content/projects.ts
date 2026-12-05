@@ -6,13 +6,16 @@ const support =
   "Organised by One Step for Change with financial support from Bagmati Province Government, in coordination with Benighat Rorang Rural Municipality, Ward No. 03.";
 
 const images = {
+  // This is a general schoolchildren photo; it is not a documented distribution-day photo.
   sweaterStudents: "/images/kids.jpeg",
   beautyGroup: "/images/beauty%20aprlor02.jpeg",
   beautyTraining: "/images/beauty%20aprlor%20222.jpeg",
   beautyPractice: "/images/beauty%20parlor%20333.jpeg",
+  beautyGroupWide: "/images/beauty%20parlor.jpeg",
+  beautyGroupClose: "/images/veauty%20parlor1.jpeg",
   cleanerPractice: "/images/harpic%20phelor.jpeg",
-  cleanerTraining: "/images/harpic%20phelor.jpeg.jpeg",
-  cleanerProducts: "/images/harpic%20phelor00.jpeg",
+  cleanerBottling: "/images/harpic%20phelor00.jpeg",
+  cleanerProducts: "/images/harpic%20phelor.jpeg.jpeg",
 };
 
 // Only verified, published projects appear on the website.
@@ -35,7 +38,7 @@ export const projects: Project[] = [
     gallery: [
       {
         url: images.sweaterStudents,
-        caption: "Students at the Sweater and Stationery Distribution Program.",
+        caption: "Schoolchildren in uniform.",
       },
     ],
     featured: true,
@@ -54,8 +57,10 @@ export const projects: Project[] = [
     fullDescription: `${support} This training program equipped 30 women with practical beauty parlour and personal care skills. The initiative aimed to encourage self-employment, develop professional skills, and create opportunities for women to generate their own income.\n\n${womenProgram}`,
     gallery: [
       { url: images.beautyGroup, caption: "Participants with their certificates at the closing programme." },
-      { url: images.beautyTraining, caption: "Participants taking part in a beauty parlour training session." },
-      { url: images.beautyPractice, caption: "Beauty parlour training activity." },
+      { url: images.beautyTraining, caption: "Participants gathered during a training session." },
+      { url: images.beautyPractice, caption: "Participants attending a practical training session." },
+      { url: images.beautyGroupWide, caption: "Participants and organisers at the programme closing." },
+      { url: images.beautyGroupClose, caption: "Participants displaying their training certificates." },
     ],
     featured: true,
   },
@@ -71,9 +76,9 @@ export const projects: Project[] = [
     status: "completed",
     fullDescription: `${support} This one-week training program focused on teaching women how to produce household cleaning products, including toilet cleaner and phenyl. The initiative aimed to develop practical production skills and encourage small-scale entrepreneurship and income-generating opportunities among rural women.\n\n${womenProgram}`,
     gallery: [
-      { url: images.cleanerPractice, caption: "Participants practising the production of cleaning products." },
-      { url: images.cleanerTraining },
-      { url: images.cleanerProducts },
+      { url: images.cleanerPractice, caption: "Participants mixing cleaning products during practical training." },
+      { url: images.cleanerBottling, caption: "Participants practising the bottling process." },
+      { url: images.cleanerProducts, caption: "Finished cleaning products prepared during the training." },
     ],
     featured: true,
   },
