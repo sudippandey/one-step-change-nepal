@@ -1,9 +1,15 @@
 import type { Project } from "./types";
 
 // Photos live in public/images; paths are absolute so they resolve on any host, including Vercel.
-const groupPhoto = { url: "/images/kids.jpeg" };
-const courtyardPhoto = { url: "/images/kids.jpeg" };
-const studentsPhoto = { url: "/images/kids.jpeg" };
+const groupPhoto = {
+  url: "/images/WhatsApp_Image_2026-12-04_at_10.49.26_AM.jpeg",
+};
+const courtyardPhoto = {
+  url: "/images/WhatsApp_Image_2026-12-04_at_10.49.52_AM.jpeg",
+};
+const studentsPhoto = {
+  url: "/images/WhatsApp_Image_2026-12-04_at_10.49.53_AM.jpeg",
+};
 const beautyGroup = { url: "/images/beauty-parlour-1.jpeg" };
 const beauty2 = { url: "/images/beauty-parlour-2.jpeg" };
 const beauty3 = { url: "/images/beauty-parlour-3.jpeg" };
