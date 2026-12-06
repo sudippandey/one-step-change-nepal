@@ -1,7 +1,7 @@
 # One Step Change Nepal
 
-Project: One Step for Change — NGO Website
-Build a modern, professional and responsive website for One Step for Change, a non-governmental organisation (NGO) based in Nepal.
+Project: One Step for Change — NPO Website
+Build a modern, professional and responsive website for One Step for Change, a non-profit organisation (NPO) based in Nepal.
 1. Organisation Information
 Use only the following verified information for now:
 Organisation name: One Step for Change
@@ -23,7 +23,7 @@ Subtle light blue for backgrounds and accents
 Dark navy or charcoal for text
 The website should have a restrained blue-led identity. Avoid rainbow colours, excessive gradients, bright turquoise and unnecessary decorative effects.
 Design direction:
-Professional and trustworthy NGO appearance
+Professional and trustworthy NPO appearance
 Clean layouts with generous whitespace
 Modern typography
 Clear visual hierarchy

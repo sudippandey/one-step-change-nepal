@@ -2,7 +2,7 @@
 
 ## Product intent & audience
 
-- Site for **One Step for Change**, an NGO based in Sirutar, Bhaktapur, Nepal; established 2019. Tagline: "One Step at a Time. Together, We Create Change."
+- Site for **One Step for Change**, an NPO based in Sirutar, Bhaktapur, Nepal; established 2019. Tagline: "One Step at a Time. Together, We Create Change."
 - Sections/pages: Home, About Us, Our Work, Projects (with category filters), News, Contact, Get Involved; project detail pages.
 - Projects represent community support programs; example: annual Education & Child Welfare programs (e.g., sweater/stationery distribution to ~50 students at Lalit Kalyan Basic School, Lalitpur).
 - Audience: donors, volunteers, and community supporters of Nepali charitable projects; contact details partially pending (location Sirutar, Bhaktapur confirmed; more details to be added when confirmed).

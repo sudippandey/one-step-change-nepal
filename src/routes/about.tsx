@@ -17,7 +17,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Learn about One Step for Change, a community-centred NGO established in 2019 in Sirutar, Bhaktapur, Nepal.",
+          "Learn about One Step for Change, a community-centred NPO established in 2019 in Sirutar, Bhaktapur, Nepal.",
       },
       { property: "og:title", content: "About Us — One Step for Change" },
       {
@@ -42,7 +42,7 @@ function About() {
       <PageHeader
         eyebrow="About us"
         title="Change begins when we take a step together."
-        intro={`${org.name} is a non-governmental organisation established in ${org.established}, based in ${org.location}.`}
+        intro={`${org.name} is a non-profit organisation established in ${org.established}, based in ${org.location}.`}
       />
 
       <Section>
@@ -57,7 +57,7 @@ function About() {
             <p className="text-lg leading-relaxed text-foreground/80">
               {org.whoWeAre.published && org.whoWeAre.body.trim()
                 ? org.whoWeAre.body
-                : `${org.name} is a Nepal-based non-governmental organisation working from ${org.location}. Our name reflects a simple belief: meaningful social change starts with individual action and grows through collective effort.`}
+                 : `${org.name} is a Nepal-based non-profit organisation working from ${org.location}. Our name reflects a simple belief: meaningful social change starts with individual action and grows through collective effort.`}
             </p>
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="rounded-lg border border-border bg-surface p-5">

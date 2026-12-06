@@ -84,18 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "One Step for Change — NGO in Bhaktapur, Nepal" },
+      { title: "One Step for Change — NPO in Bhaktapur, Nepal" },
       {
         name: "description",
         content:
-          "One Step for Change is a non-governmental organisation based in Sirutar, Bhaktapur, Nepal, established in 2019.",
+          "One Step for Change is a non-profit organisation based in Sirutar, Bhaktapur, Nepal, established in 2019.",
       },
       { name: "author", content: "One Step for Change" },
-      { property: "og:title", content: "One Step for Change — NGO in Bhaktapur, Nepal" },
+      { property: "og:title", content: "One Step for Change — NPO in Bhaktapur, Nepal" },
       {
         property: "og:description",
         content:
-          "One Step for Change is a non-governmental organisation based in Sirutar, Bhaktapur, Nepal, established in 2019.",
+          "One Step for Change is a non-profit organisation based in Sirutar, Bhaktapur, Nepal, established in 2019.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

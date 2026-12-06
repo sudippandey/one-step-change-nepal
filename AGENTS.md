@@ -33,6 +33,6 @@ use the editor.
 - All site content is read through query options in src/lib/content.ts; data currently lives in src/content/*.ts. Why: swapping to Lovable Cloud tables (admin dashboard later) changes only that file.
 - Content types in src/content/types.ts mirror future DB tables (publishStatus draft/published/archived). Why: keeps the admin/DB migration mechanical.
 - Store school, beneficiary count with its approximation flag, and program frequency as optional project fields. Why: project details display verified facts consistently without inferring exact counts or dates.
-- Sections with no verified content are hidden (published flag + non-empty) or show a "coming soon" note; never invent org facts, projects or stats. Why: NGO must stay honest.
+- Sections with no verified content are hidden (published flag + non-empty) or show a "coming soon" note; never invent org facts, projects or stats. Why: NPO must stay honest.
 - Brand colors are tokens in src/styles.css (navy primary, off-white background, light-blue secondary). Why: restrained blue-led identity.
 - New uploaded media uses managed asset pointers; external-host URLs must include the verified public Lovable asset origin, while existing public/images files remain host-relative. Why: Vercel cannot resolve Lovable's asset paths or missing local files on its own origin.

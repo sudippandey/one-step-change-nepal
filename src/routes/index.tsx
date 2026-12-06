@@ -8,16 +8,16 @@ import { ProjectCard } from "@/components/site/ProjectCard";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "One Step for Change — NGO in Bhaktapur, Nepal" },
+      { title: "One Step for Change — NPO in Bhaktapur, Nepal" },
       {
         name: "description",
         content:
-          "One Step for Change is a non-governmental organisation based in Sirutar, Bhaktapur, Nepal, established in 2019.",
+          "One Step for Change is a non-profit organisation based in Sirutar, Bhaktapur, Nepal, established in 2019.",
       },
       { property: "og:title", content: "One Step for Change" },
       {
         property: "og:description",
-        content: "A non-governmental organisation based in Sirutar, Bhaktapur, Nepal, since 2019.",
+        content: "A non-profit organisation based in Sirutar, Bhaktapur, Nepal, since 2019.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
