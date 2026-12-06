@@ -13,4 +13,4 @@
 - [x] Make the photos load on Vercel without manual JSON handling; existing local photos stay bundled with the site.
 - [x] Verify all project images and existing tests; Vercel deployment updates after Git sync and redeployment.
 - [x] Recheck all three sweater photos from an external browser origin; each returns an image and renders successfully.
-- [ ] Diagnose the remaining sweater-photo failure on the actual Vercel deployment — waiting for the user's Vercel address.
+- [x] Confirm the sweater photos on the actual Vercel deployment; user reports all photos now load correctly.
