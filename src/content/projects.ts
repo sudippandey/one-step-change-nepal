@@ -1,14 +1,19 @@
 import type { Project } from "./types";
+import groupAsset from "@/assets/school-distribution-group.jpeg.asset.json";
+import courtyardAsset from "@/assets/school-distribution-courtyard.jpeg.asset.json";
+import studentsAsset from "@/assets/school-distribution-students.jpeg.asset.json";
 
-// Photos live in public/images; paths are absolute so they resolve on any host, including Vercel.
+// Managed assets need their public Lovable origin on external hosts such as Vercel.
+// This origin serves asset requests publicly, without publishing the website itself.
+const assetOrigin = "https://id-preview--7684b9bc-3441-4911-a10d-4000a9cc42b6.lovable.app";
 const groupPhoto = {
-  url: "/images/WhatsApp_Image_2026-12-04_at_10.49.26_AM.jpeg",
+  url: new URL(groupAsset.url, assetOrigin).href,
 };
 const courtyardPhoto = {
-  url: "/images/WhatsApp_Image_2026-12-04_at_10.49.52_AM.jpeg",
+  url: new URL(courtyardAsset.url, assetOrigin).href,
 };
 const studentsPhoto = {
-  url: "/images/WhatsApp_Image_2026-12-04_at_10.49.53_AM.jpeg",
+  url: new URL(studentsAsset.url, assetOrigin).href,
 };
 const beautyGroup = { url: "/images/beauty-parlour-1.jpeg" };
 const beauty2 = { url: "/images/beauty-parlour-2.jpeg" };

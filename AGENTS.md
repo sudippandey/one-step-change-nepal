@@ -35,3 +35,4 @@ use the editor.
 - Store school, beneficiary count with its approximation flag, and program frequency as optional project fields. Why: project details display verified facts consistently without inferring exact counts or dates.
 - Sections with no verified content are hidden (published flag + non-empty) or show a "coming soon" note; never invent org facts, projects or stats. Why: NGO must stay honest.
 - Brand colors are tokens in src/styles.css (navy primary, off-white background, light-blue secondary). Why: restrained blue-led identity.
+- New uploaded media uses managed asset pointers; external-host URLs must include the verified public Lovable asset origin, while existing public/images files remain host-relative. Why: Vercel cannot resolve Lovable's asset paths or missing local files on its own origin.

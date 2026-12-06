@@ -8,3 +8,7 @@
 - [x] Carry the same typography, spacing and rounded-button style through the shared page headers and other pages.
 - [x] Keep unverified projects, impact numbers, contact details and opportunities hidden or clearly marked as future/provisional.
 - [x] Check the updated site on desktop and mobile, test navigation and menu behaviour, and run the existing tests.
+
+- [x] Restore missing school photos using publicly accessible, cross-host image addresses.
+- [x] Make the photos load on Vercel without manual JSON handling; existing local photos stay bundled with the site.
+- [x] Verify all project images and existing tests; Vercel deployment updates after Git sync and redeployment.
