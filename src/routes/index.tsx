@@ -43,56 +43,49 @@ function Home() {
   const values = org.coreValues.published ? org.coreValues.items : [];
   const focusAreas = org.focusAreas.published ? org.focusAreas.items : [];
   const showImpact = org.impactStats.published && org.impactStats.items.length > 0;
-  const heroAccent = "One Step.";
-  const heroMain = org.heroHeadline.endsWith(heroAccent)
-    ? org.heroHeadline.slice(0, -heroAccent.length).trim()
-    : org.heroHeadline;
-
   return (
     <>
       <section className="overflow-hidden bg-background">
-        <div className="mx-auto grid max-w-[1440px] items-stretch gap-12 px-5 py-10 sm:px-8 sm:py-14 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-16">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-10 sm:px-8 sm:py-14 lg:min-h-[calc(100svh-6rem)] md:grid-cols-2 md:gap-8 lg:gap-16 lg:px-12 lg:py-16">
           <div className="flex flex-col justify-center">
-            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-primary">
-              <MapPin className="size-3.5" aria-hidden="true" /> Sirutar, Bhaktapur
+            <p className="inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground">
+              <MapPin className="size-4 text-accent-foreground" aria-hidden="true" />
+              Sirutar, Bhaktapur
             </p>
-            <p className="mt-8 max-w-xl text-xl leading-relaxed text-foreground/75 sm:text-2xl">
+            <h1 className="mt-6 max-w-xl text-balance font-display text-[clamp(3rem,5.2vw,5rem)] font-medium leading-[1.02] tracking-[-0.045em] text-foreground">
+              {org.heroHeadline}
+            </h1>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
               {org.heroDescription}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/get-involved"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-navy-deep"
+                to="/work"
+                className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-navy-deep"
               >
-                Join Our Mission <ArrowRight className="size-4" aria-hidden="true" />
+                Discover Our Work <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
               <Link
-                to="/work"
-                className="inline-flex items-center rounded-full border border-primary/25 px-6 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary"
+                to="/get-involved"
+                className="inline-flex items-center rounded-md border border-border px-6 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary"
               >
-                Discover Our Work
+                Get Involved
               </Link>
             </div>
-            <h1 className="mt-12 text-[clamp(3.5rem,7vw,7rem)] font-normal leading-[0.94] tracking-[-0.06em] text-foreground lg:mt-16">
-              {heroMain}
-              {org.heroHeadline.endsWith(heroAccent) && (
-                <em className="mt-2 block font-medium text-primary">{heroAccent}</em>
-              )}
-            </h1>
           </div>
-          <div className="relative min-h-[24rem] lg:min-h-[38rem]">
+          <figure className="overflow-hidden rounded-lg border border-border bg-surface">
             <img
-              src="/images/community-dialogue.png"
-              alt="Illustrative photograph of community members in discussion; not a depiction of the organisation's activities"
-              width={1376}
-              height={768}
+              src="/images/beauty-parlour-1.jpeg"
+              alt="Participants and facilitators at the closing of the Beauty Parlour Training Program."
+              width={2048}
+              height={1365}
               fetchPriority="high"
-              className="absolute inset-0 size-full rounded-2xl object-cover"
+              className="aspect-[4/3] w-full object-cover object-center"
             />
-            <p className="absolute right-4 top-4 rounded-full bg-surface/90 px-3.5 py-1.5 text-xs font-medium text-primary backdrop-blur-sm">
-              Illustrative image
-            </p>
-          </div>
+            <figcaption className="border-t border-border px-4 py-3 text-sm text-muted-foreground sm:px-5">
+              Beauty Parlour Training Program
+            </figcaption>
+          </figure>
         </div>
       </section>
 
